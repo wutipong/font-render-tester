@@ -117,6 +117,13 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
   ImGui::EndFrame();
   ImGui::Render();
 
+  const ImVec2 framebuffer_scale = ImGui::GetIO().DisplayFramebufferScale;
+  if (!SDL_SetRenderScale(renderer, framebuffer_scale.x, framebuffer_scale.y)) {
+    SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Unable to set renderer scale: %s",
+                 SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+
   SceneTick(renderer);
 
   ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer);
