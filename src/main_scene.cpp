@@ -243,7 +243,7 @@ void SceneDoUI(SDL_Window *window) {
   if (ImGui::BeginMainMenuBar()) {
 
     if (ImGui::BeginMenu("File##menu")) {
-      if (ImGui::MenuItem("Change font directory##file-menu")) {
+      if (ImGui::MenuItem(ICON_FK_FOLDER " Change font directory##file-menu")) {
         SDL_ShowOpenFolderDialog(
             [](void *userdata, const char *const *filelist,
                int filter) -> void {
@@ -258,13 +258,13 @@ void SceneDoUI(SDL_Window *window) {
             nullptr, window, fontDirPath.c_str(), false);
       }
 
-      if (ImGui::MenuItem("Re-scan font directory##file-menu")) {
+      if (ImGui::MenuItem(ICON_FK_REFRESH " Re-scan font directory##file-menu")) {
         fontFilePaths = ListFontFiles(fontDirPath);
       }
 
       ImGui::Separator();
 
-      if (ImGui::MenuItem("Exit", "Alt+F4")) {
+      if (ImGui::MenuItem(ICON_FK_SIGN_OUT " Exit", "Alt+F4")) {
         SDL_Event ev{
             .quit{
                 .type = SDL_EVENT_QUIT,
@@ -277,14 +277,14 @@ void SceneDoUI(SDL_Window *window) {
     }
 
     if (ImGui::BeginMenu("View##menu")) {
-      ImGui::MenuItem("Text editor##view-menu", "", &isShowingTextEditor);
-      ImGui::MenuItem("Debug##view-menu", "", &debug.enabled);
+      ImGui::MenuItem(ICON_FK_FILE_TEXT_O " Text editor##view-menu", "", &isShowingTextEditor);
+      ImGui::MenuItem(ICON_FK_BUG " Debug##view-menu", "", &debug.enabled);
 
       ImGui::EndMenu();
     }
 
     if (ImGui::BeginMenu("Help##menu")) {
-      if (ImGui::MenuItem("About##help-menu")) {
+      if (ImGui::MenuItem(ICON_FK_INFO_CIRCLE " About##help-menu")) {
         showAbout = true;
       }
 
@@ -535,7 +535,7 @@ void SceneDoUI(SDL_Window *window) {
     ImGui::Text("Font-Render-Tester %d.%d.%d", majorVersion, minorVersion,
                 patchVersion);
 
-    ImGui::Text("http://github.com/wutipong/font-render-tester");
+    ImGui::TextLinkOpenURL("http://github.com/wutipong/font-render-tester");
 
     ImGui::SeparatorText("Fonts");
     ImGui::Text("Fork Awesome");

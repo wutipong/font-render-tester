@@ -70,25 +70,28 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
   ImGuiIO &io = ImGui::GetIO();
   io.IniFilename = imguiIniStr.c_str();
 
-  io.Fonts->AddFontFromFileTTF("fonts/NotoSans-Regular.ttf", 20.0f);
+  io.Fonts->AddFontFromFileTTF("fonts/NotoSans-Regular.ttf", 13.0f);
 
   ImFontConfig config;
   config.MergeMode = true;
+  ImFontConfig icons_config;
+  icons_config.MergeMode = true;
+  icons_config.GlyphMinAdvanceX = 16.0f;
 
   ImWchar iconRangesFK[] = {ICON_MIN_FK, ICON_MAX_FK, 0};
-  io.Fonts->AddFontFromFileTTF("fonts/forkawesome-webfont.ttf", 20.0f, &config,
+  io.Fonts->AddFontFromFileTTF("fonts/forkawesome-webfont.ttf", 13.0f, &icons_config,
                                iconRangesFK);
-  io.Fonts->AddFontFromFileTTF("fonts/NotoSansJP-Regular.ttf", 20.0f, &config,
+  io.Fonts->AddFontFromFileTTF("fonts/NotoSansJP-Regular.ttf", 13.0f, &config,
                                io.Fonts->GetGlyphRangesJapanese());
-  io.Fonts->AddFontFromFileTTF("fonts/NotoSansThai-Regular.ttf", 20.0f, &config,
+  io.Fonts->AddFontFromFileTTF("fonts/NotoSansThai-Regular.ttf", 13.0f, &config,
                                io.Fonts->GetGlyphRangesThai());
-  io.Fonts->AddFontFromFileTTF("fonts/NotoSansKR-Regular.ttf", 20.0f, &config,
+  io.Fonts->AddFontFromFileTTF("fonts/NotoSansKR-Regular.ttf", 13.0f, &config,
                                io.Fonts->GetGlyphRangesKorean());
   io.Fonts->AddFontFromFileTTF(
-      "fonts/NotoSansSC-Regular.ttf", 20.0f, &config,
+      "fonts/NotoSansSC-Regular.ttf", 13.0f, &config,
       io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
 
-  io.Fonts->AddFontFromFileTTF("fonts/NotoSansTC-Regular.ttf", 20.0f, &config,
+  io.Fonts->AddFontFromFileTTF("fonts/NotoSansTC-Regular.ttf", 13.0f, &config,
                                io.Fonts->GetGlyphRangesChineseFull());
 
   ImGui_ImplSDL3_InitForSDLRenderer(window, renderer);
