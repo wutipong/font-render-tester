@@ -12,8 +12,8 @@
 #include <spdlog/sinks/rotating_file_sink.h>
 #include <spdlog/spdlog.h>
 
-static constexpr char IMGUI_INI[] = "imgui.ini";
-static constexpr char LOGFILE[] = "log.txt";
+static constexpr std::string_view IMGUI_INI = "imgui.ini";
+static constexpr std::string_view LOGFILE = "log.txt";
 
 static constexpr int WINDOW_MINIMUM_WIDTH = 1280;
 static constexpr int WINDOW_MINIMUM_HEIGHT = 720;
@@ -24,6 +24,24 @@ static constexpr size_t MAX_LOG_FILE = 3;
 namespace {
 SDL_Renderer *renderer = nullptr;
 SDL_Window *window = nullptr;
+ImGuiStyle unscaled_style;
+
+bool HandleWindowDisplayScaleChanged(SDL_Event *event) {
+  const float display_scale = SDL_GetWindowDisplayScale(window);
+  const float pixel_density = SDL_GetWindowPixelDensity(window);
+  if (display_scale <= 0.0f || pixel_density <= 0.0f) {
+    SDL_LogError(SDL_LOG_CATEGORY_VIDEO,
+                 "Unable to get window display scale: %s", SDL_GetError());
+    return false;
+  }
+
+  const float scale = display_scale / pixel_density;
+  ImGuiStyle &style = ImGui::GetStyle();
+  style = unscaled_style;
+  style.ScaleAllSizes(scale);
+  style.FontScaleDpi = scale;
+  return true;
+}
 } // namespace
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
@@ -38,7 +56,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
   // High DPI is currently not working properly on MacOS
   window = SDL_CreateWindow(
       "font-render-tester", WINDOW_MINIMUM_WIDTH, WINDOW_MINIMUM_HEIGHT,
-      SDL_WINDOW_RESIZABLE /* | SDL_WINDOW_HIGH_PIXEL_DENSITY*/);
+      SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
 
   SDL_SetWindowMinimumSize(window, WINDOW_MINIMUM_WIDTH, WINDOW_MINIMUM_HEIGHT);
 
@@ -82,6 +100,8 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 
     return SDL_APP_FAILURE;
   };
+  unscaled_style = ImGui::GetStyle();
+  HandleWindowDisplayScaleChanged(nullptr);
 
   return SDL_APP_CONTINUE;
 }
@@ -109,6 +129,10 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
   ImGui_ImplSDL3_ProcessEvent(event);
   if (event->type == SDL_EVENT_QUIT) {
     return SDL_APP_SUCCESS;
+  }
+  if (event->type == SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED) {
+    HandleWindowDisplayScaleChanged(event);
+    return SDL_APP_CONTINUE;
   }
   return SDL_APP_CONTINUE;
 }

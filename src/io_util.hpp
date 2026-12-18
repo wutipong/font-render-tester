@@ -30,5 +30,5 @@ container_type LoadFile(const std::filesystem::path &path,
 
 static std::filesystem::path GetPreferencePath() {
   return std::filesystem::path(
-      SDL_GetPrefPath("sleepyheads.info", "font-render-tester"));
+      SDL_GetPrefPath("sleepyhead.app", "font-render-tester"));
 }
